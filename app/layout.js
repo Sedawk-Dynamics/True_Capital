@@ -58,7 +58,17 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#0A0A0F",
+  width: "device-width",
+  initialScale: 1,
+  // let users pinch-zoom (accessibility) — never lock scaling down
+  maximumScale: 5,
+  userScalable: true,
+  // paint into the notch/rounded-corner area; components use env(safe-area-inset-*)
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F7F9FC" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A0A0F" },
+  ],
 };
 
 // Organisation / LocalBusiness structured data for rich results & local SEO.
@@ -68,8 +78,8 @@ const jsonLd = {
   "@id": `${COMPANY.url}/#organization`,
   name: COMPANY.name,
   url: COMPANY.url,
-  logo: `${COMPANY.url}/TC.png`,
-  image: `${COMPANY.url}/TC.png`,
+  logo: `${COMPANY.url}/TC-logo.png`,
+  image: `${COMPANY.url}/TC-logo.png`,
   description:
     "Loan advisory, DSA services and financial solutions — home, personal, business & MSME loans, LAP, project finance, insurance and wealth advisory across India.",
   telephone: COMPANY.phoneIntl,

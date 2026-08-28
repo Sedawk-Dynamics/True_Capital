@@ -63,17 +63,17 @@ export default function CibilCheck() {
       <div className="form-grid">
         <div className={`field full${errors.name ? " invalid" : ""}`}>
           <label>Full Name <span className="req">*</span></label>
-          <input type="text" placeholder="As per PAN" value={v.name} onChange={(e) => set("name", e.target.value)} />
+          <input type="text" placeholder="As per PAN" autoComplete="name" autoCapitalize="words" value={v.name} onChange={(e) => set("name", e.target.value)} />
           <span className="err-msg">Please enter your name.</span>
         </div>
         <div className={`field${errors.mobile ? " invalid" : ""}`}>
           <label>Mobile <span className="req">*</span></label>
-          <input type="tel" placeholder="10-digit mobile" maxLength={10} value={v.mobile} onChange={(e) => set("mobile", e.target.value)} />
+          <input type="tel" inputMode="numeric" autoComplete="tel" placeholder="10-digit mobile" maxLength={10} value={v.mobile} onChange={(e) => set("mobile", e.target.value)} />
           <span className="err-msg">Enter a valid 10-digit mobile.</span>
         </div>
         <div className={`field${errors.pan ? " invalid" : ""}`}>
           <label>PAN Number <span className="req">*</span></label>
-          <input type="text" placeholder="ABCDE1234F" maxLength={10} value={v.pan} onChange={(e) => set("pan", e.target.value)} style={{ textTransform: "uppercase" }} />
+          <input type="text" placeholder="ABCDE1234F" autoCapitalize="characters" autoCorrect="off" spellCheck={false} maxLength={10} value={v.pan} onChange={(e) => set("pan", e.target.value)} style={{ textTransform: "uppercase" }} />
           <span className="err-msg">Enter a valid 10-character PAN.</span>
         </div>
         <div className="field full">
@@ -82,7 +82,7 @@ export default function CibilCheck() {
         </div>
         <div className={`field full${errors.consent ? " invalid" : ""}`}>
           <label style={{ display: "flex", gap: 10, alignItems: "flex-start", cursor: "pointer", fontWeight: 400, color: "var(--muted)" }}>
-            <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setErrors((er) => ({ ...er, consent: false })); }} style={{ width: "auto", marginTop: 3 }} />
+            <input type="checkbox" className="consent-check" checked={consent} onChange={(e) => { setConsent(e.target.checked); setErrors((er) => ({ ...er, consent: false })); }} />
             <span>I authorise True Capital &amp; Advisory and its partners to retrieve my credit information from licensed credit bureaus for this enquiry. <span className="req">*</span></span>
           </label>
           <span className="err-msg">Please provide consent to proceed.</span>

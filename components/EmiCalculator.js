@@ -151,7 +151,7 @@ export default function EmiCalculator({ embedded = false, onApplyClick }) {
           <div className="range-row">
             <div className="range-head">
               <label>Tenure</label>
-              <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+              <div className="range-val-row">
                 <div className="range-val">
                   <input type="number" value={tenure} min={tenRange.min} max={tenRange.max}
                     onChange={(e) => setTenure(e.target.value)} />

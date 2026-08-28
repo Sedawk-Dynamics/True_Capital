@@ -17,6 +17,15 @@ export function validate(type, value) {
   }
 }
 
+// Soft-keyboard + autofill hints derived from the field's `validate` type, so
+// phone users get a number pad for a mobile number and an @-key for an email.
+const MOBILE_HINTS = {
+  mobile: { inputMode: "numeric", autoComplete: "tel" },
+  email: { inputMode: "email", autoComplete: "email" },
+  name: { autoComplete: "name", autoCapitalize: "words" },
+  number: { inputMode: "numeric" },
+};
+
 /**
  * Reusable, validated form.
  * fields: [{ name, label, validate, placeholder?, type?, full?, options?:[], loans?:bool }]
@@ -132,6 +141,7 @@ export default function LeadForm({
                   type={f.type || "text"}
                   name={f.name}
                   placeholder={f.placeholder}
+                  {...MOBILE_HINTS[f.validate]}
                   maxLength={f.validate === "mobile" ? 10 : undefined}
                   value={values[f.name]}
                   onChange={(e) => setVal(f, e.target.value)}
