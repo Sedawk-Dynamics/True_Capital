@@ -85,15 +85,18 @@ export default function Reviews() {
             </div>
             <div className="field full">
               <label>Rating <span className="req">*</span></label>
-              <div style={{ fontSize: 30, cursor: "pointer", letterSpacing: 5, userSelect: "none" }}
+              <div className="stars-input" role="radiogroup" aria-label="Rating"
                 onMouseLeave={() => setHover(0)}>
                 {[1, 2, 3, 4, 5].map((v) => (
-                  <span key={v} data-v={v}
+                  <button key={v} type="button" data-v={v}
+                    role="radio"
+                    aria-checked={v === rating}
+                    aria-label={`${v} star${v > 1 ? "s" : ""}`}
                     style={{ color: v <= stars ? "var(--star)" : "var(--star-empty)" }}
                     onMouseEnter={() => setHover(v)}
                     onClick={() => setRating(v)}>
                     ★
-                  </span>
+                  </button>
                 ))}
               </div>
             </div>

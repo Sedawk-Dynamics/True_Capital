@@ -43,6 +43,7 @@ export default function Navbar() {
 
   const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
+  
   return (
     <nav className={`nav${scrolled ? " scrolled" : ""}`}>
       <div className="container nav-inner">
@@ -81,12 +82,12 @@ export default function Navbar() {
           <ThemeToggle />
           <Link href="/cibil" className="btn btn-sm nav-cibil" aria-label="Check CIBIL Score">
             <Icon name="verify" strokeWidth={2} />
-            CIBIL Score
+            CIBIL<span className="nav-cibil-word">&nbsp;Score</span>
           </Link>
-          <a href={`tel:${COMPANY.phoneIntl}`} className="btn btn-ghost btn-sm" aria-label="Call now">
+          {/* <a href={`tel:${COMPANY.phoneIntl}`} className="btn btn-ghost btn-sm" aria-label="Call now">
             <Icon name="phone" strokeWidth={2} />
             Call
-          </a>
+          </a> */}
           <Link href="/apply" className="btn btn-primary btn-sm nav-apply">
             Apply Now
           </Link>

@@ -4,6 +4,7 @@ import LeadForm from "@/components/LeadForm";
 import { COMPANY } from "@/lib/data";
 
 export const metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us",
   description:
     "Contact True Capital & Advisory Pvt Ltd — visit our Haridwar office, call or WhatsApp +91 97581 89999, or send an online enquiry. Mon–Sat, 9 AM – 6 PM.",
@@ -38,7 +39,7 @@ export default function ContactPage() {
           </div>
           <div className="ci-item">
             <div className="icon-chip"><Icon name="mail" strokeWidth={2} /></div>
-            <div><b>Email</b><p><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></p></div>
+            <div><b>Email</b><p><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a><br /><a href={`mailto:${COMPANY.emailSupport}`}>{COMPANY.emailSupport}</a><br /><a href={`mailto:${COMPANY.emailGrievance}`}>{COMPANY.emailGrievance}</a></p></div>
           </div>
           <div className="ci-item">
             <div className="icon-chip"><Icon name="clock" strokeWidth={2} /></div>

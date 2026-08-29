@@ -26,6 +26,29 @@ function check(field, raw) {
   }
 }
 
+// On a phone the right soft keyboard and a working autofill are the difference
+// between a completed application and an abandoned one. Both are derived from
+// the field config that already exists — no per-field duplication.
+const MOBILE_HINTS = {
+  mobile:   { inputMode: "numeric", autoComplete: "tel", maxLength: 10 },
+  email:    { inputMode: "email", autoComplete: "email" },
+  pin:      { inputMode: "numeric", autoComplete: "postal-code", maxLength: 6 },
+  aadhaar:  { inputMode: "numeric", maxLength: 12 },
+  pan:      { autoCapitalize: "characters", autoCorrect: "off", spellCheck: false, maxLength: 10 },
+  ifsc:     { autoCapitalize: "characters", autoCorrect: "off", spellCheck: false, maxLength: 11 },
+};
+const NAME_HINTS = {
+  firstName: { autoComplete: "given-name", autoCapitalize: "words" },
+  lastName: { autoComplete: "family-name", autoCapitalize: "words" },
+  fatherName: { autoCapitalize: "words" },
+  city: { autoComplete: "address-level2", autoCapitalize: "words" },
+  state: { autoComplete: "address-level1", autoCapitalize: "words" },
+  company: { autoComplete: "organization", autoCapitalize: "words" },
+  currentAddress: { autoComplete: "street-address" },
+  accountNumber: { inputMode: "numeric" },
+};
+const hintsFor = (f) => ({ ...MOBILE_HINTS[f.vtype], ...NAME_HINTS[f.name] });
+
 const SECTIONS = [
   {
     title: "Personal Details", icon: "user",
@@ -122,6 +145,7 @@ export default function LoanApplicationForm({ initialLoan = "" }) {
       return;
     }
     addLead({
+      ...values,
       name: `${values.firstName} ${values.lastName}`.trim() || "—",
       mobile: values.mobile || "—",
       source: "Loan Application",
@@ -139,7 +163,7 @@ export default function LoanApplicationForm({ initialLoan = "" }) {
       <div className="form-success">
         <div className="check"><Icon name="check" strokeWidth={2.5} /></div>
         <h3>Application submitted</h3>
-        <p>Thank you! Your loan application has been received. Our team will verify your details and contact you shortly with the next steps.</p>
+        <p>Thank you! Our team will contact you within 24 hours.</p>
         <a href={`https://wa.me/${COMPANY.whatsappIntl}`} target="_blank" rel="noopener noreferrer" className="btn btn-ghost btn-sm" style={{ marginTop: 16 }}>
           Chat on WhatsApp
         </a>
@@ -173,6 +197,7 @@ export default function LoanApplicationForm({ initialLoan = "" }) {
                     <textarea name={f.name} placeholder={f.placeholder} value={values[f.name]} onChange={(e) => setVal(f, e.target.value)} onBlur={() => onBlur(f)} />
                   ) : (
                     <input type={f.type || "text"} name={f.name} placeholder={f.placeholder}
+                      {...hintsFor(f)}
                       value={values[f.name]} onChange={(e) => setVal(f, e.target.value)} onBlur={() => onBlur(f)} />
                   )}
                   <span className="err-msg">Please enter a valid {f.label.toLowerCase()}.</span>
